@@ -1,0 +1,47 @@
+package br.edu.monopoly.domain.factory;
+
+import br.edu.monopoly.domain.board.Casa;
+import br.edu.monopoly.domain.model.Tabuleiro;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class TabuleiroBuilder {
+
+    private final CasaFactory casaFactory;
+    private final List<Casa> casas;
+
+    public TabuleiroBuilder() {
+        this(new CasaFactory());
+    }
+
+    public TabuleiroBuilder(CasaFactory casaFactory) {
+        this.casaFactory = Objects.requireNonNull(casaFactory, "CasaFactory não pode ser nula.");
+        this.casas = new ArrayList<>();
+    }
+
+    public TabuleiroBuilder comCasaInicio(String nome, double valorBonus) {
+        if (!casas.isEmpty()) {
+            throw new IllegalStateException("A CasaInicio deve ser a primeira casa adicionada ao tabuleiro.");
+        }
+        casas.add(casaFactory.criarCasaInicio(nome, valorBonus));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaNeutra(String nome) {
+        casas.add(casaFactory.criarCasaNeutra(nome));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasa(Casa casa) {
+        casas.add(Objects.requireNonNull(casa, "A casa não pode ser nula."));
+        return this;
+    }
+
+    public Tabuleiro construir() {
+        Tabuleiro tabuleiro = new Tabuleiro(casas);
+        casas.clear();
+        return tabuleiro;
+    }
+}
