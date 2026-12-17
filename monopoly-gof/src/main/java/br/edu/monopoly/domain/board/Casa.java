@@ -1,6 +1,7 @@
 package br.edu.monopoly.domain.board;
 
 import br.edu.monopoly.domain.model.Jogador;
+import br.edu.monopoly.domain.model.Tabuleiro;
 
 public abstract class Casa {
 
@@ -18,6 +19,10 @@ public abstract class Casa {
     public void aoParar(Jogador jogador, int valorDados) {
     aoParar(jogador);
     }
+
+    public void aoParar(Jogador jogador, int valorDados, Tabuleiro tabuleiro) {
+    aoParar(jogador, valorDados);
+}
     public String getNome() {
         return nome;
     }

@@ -2,6 +2,7 @@ package br.edu.monopoly.domain.factory;
 
 import br.edu.monopoly.domain.board.Casa;
 import br.edu.monopoly.domain.model.Tabuleiro;
+import br.edu.monopoly.domain.command.BaralhoSorteReves;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,6 +63,37 @@ public class TabuleiroBuilder {
     public TabuleiroBuilder adicionarEmpresa(String nome, double valorCompra, double fatorMultiplicador) {
     casas.add(casaFactory.criarEmpresa(nome, valorCompra, fatorMultiplicador));
     return this;
+    
+    }
+
+    public TabuleiroBuilder adicionarCasaImposto(String nome, double valorImposto) {
+        casas.add(casaFactory.criarCasaImposto(nome, valorImposto));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaDescanso(String nome) {
+        casas.add(casaFactory.criarCasaDescanso(nome));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaPrisao(String nome) {
+        casas.add(casaFactory.criarCasaPrisao(nome));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaVaParaPrisao(String nome) {
+        casas.add(casaFactory.criarCasaVaParaPrisao(nome));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaVaParaPrisao(String nome, double valorFianca) {
+        casas.add(casaFactory.criarCasaVaParaPrisao(nome, valorFianca));
+        return this;
+    }
+
+    public TabuleiroBuilder adicionarCasaSorteReves(String nome, BaralhoSorteReves baralho) {
+        casas.add(casaFactory.criarCasaSorteReves(nome, baralho));
+        return this;
     }
 
     public Tabuleiro construir() {

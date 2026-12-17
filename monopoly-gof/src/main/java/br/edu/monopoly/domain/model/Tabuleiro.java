@@ -2,6 +2,7 @@ package br.edu.monopoly.domain.model;
 
 import br.edu.monopoly.domain.board.Casa;
 import br.edu.monopoly.domain.board.CasaInicio;
+import br.edu.monopoly.domain.board.CasaPrisao;
 
 import java.util.List;
 import java.util.Objects;
@@ -46,8 +47,29 @@ public class Tabuleiro {
             casaInicio.concederBonus(jogador);
         }
 
-        casaDestino.aoParar(jogador, passos);
+        casaDestino.aoParar(jogador, passos, this);
         return casaDestino;
+    }
+
+    public Casa moverJogadorPara(Jogador jogador, int posicaoDestino, boolean pagarBonusSePassarInicio) {
+    Objects.requireNonNull(jogador, "O jogador não pode ser nulo.");
+    if (posicaoDestino < 0 || posicaoDestino >= casas.size()) {
+        throw new IndexOutOfBoundsException("Posição inválida no tabuleiro: " + posicaoDestino);
+    }
+
+    if (pagarBonusSePassarInicio) {
+        int totalCasas = casas.size();
+        int passos = (posicaoDestino - jogador.getPosicaoAtual() + totalCasas) % totalCasas;
+        if (passos == 0) {
+            return casas.get(posicaoDestino);
+        }
+        return moverJogador(jogador, passos);
+    }
+
+    jogador.definirPosicao(posicaoDestino);
+    Casa casaDestino = casas.get(posicaoDestino);
+    casaDestino.aoParar(jogador, 0, this);
+    return casaDestino;
     }
 
     public Casa getCasa(int posicao) {
@@ -55,6 +77,15 @@ public class Tabuleiro {
             throw new IndexOutOfBoundsException("Posição inválida no tabuleiro: " + posicao);
         }
         return casas.get(posicao);
+    }
+
+    public int getPosicaoPrisao() {
+    for (int i = 0; i < casas.size(); i++) {
+        if (casas.get(i) instanceof CasaPrisao) {
+            return i;
+        }
+    }
+    throw new IllegalStateException("O tabuleiro não possui uma casa Prisão configurada.");
     }
 
     public int getTotalCasas() {
