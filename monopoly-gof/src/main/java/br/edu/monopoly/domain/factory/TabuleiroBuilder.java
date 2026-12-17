@@ -39,6 +39,31 @@ public class TabuleiroBuilder {
         return this;
     }
 
+    public TabuleiroBuilder adicionarTerreno(String nome,
+        double aluguelBase,
+        double valorCompra,
+        double custoMelhoria,
+        double bonusPorNivel) {
+    casas.add(casaFactory.criarTerreno(nome, valorCompra, aluguelBase, custoMelhoria, bonusPorNivel));
+    return this;
+    }
+
+    public TabuleiroBuilder adicionarEstabelecimentoComercial(
+        String nome,
+        double valorCompra,
+        double custoMelhoria,
+        double aluguelBase,
+        double bonusPorNivel) {
+    casas.add(casaFactory.criarEstabelecimentoComercial(
+            nome, valorCompra, aluguelBase, custoMelhoria, bonusPorNivel));
+    return this;
+    }
+
+    public TabuleiroBuilder adicionarEmpresa(String nome, double valorCompra, double fatorMultiplicador) {
+    casas.add(casaFactory.criarEmpresa(nome, valorCompra, fatorMultiplicador));
+    return this;
+    }
+
     public Tabuleiro construir() {
         Tabuleiro tabuleiro = new Tabuleiro(casas);
         casas.clear();

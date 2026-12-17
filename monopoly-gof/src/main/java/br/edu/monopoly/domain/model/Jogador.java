@@ -1,6 +1,7 @@
 package br.edu.monopoly.domain.model;
 
 import java.util.Objects;
+import br.edu.monopoly.domain.exception.SaldoInsuficienteException;
 
 public class Jogador {
 
@@ -33,14 +34,14 @@ public class Jogador {
     }
 
     public void debitar(double valor) {
-        if (valor <= 0) {
-            throw new IllegalArgumentException("O valor a debitar deve ser positivo.");
-        }
-        if (this.saldo < valor) {
-            throw new IllegalStateException("Saldo insuficiente para realizar o débito.");
-        }
-        this.saldo -= valor;
+    if (valor <= 0) {
+        throw new IllegalArgumentException("O valor a debitar deve ser positivo.");
     }
+    if (this.saldo < valor) {
+        throw new SaldoInsuficienteException(this.saldo, valor);
+    }
+    this.saldo -= valor;
+}
 
     public int mover(int passos, int totalCasas) {
         if (passos <= 0) {

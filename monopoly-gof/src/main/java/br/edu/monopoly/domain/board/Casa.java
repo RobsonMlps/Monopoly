@@ -13,8 +13,11 @@ public abstract class Casa {
         this.nome = nome;
     }
 
-    public abstract void aoParar(Jogador jogador);
+   public abstract void aoParar(Jogador jogador);
 
+    public void aoParar(Jogador jogador, int valorDados) {
+    aoParar(jogador);
+    }
     public String getNome() {
         return nome;
     }

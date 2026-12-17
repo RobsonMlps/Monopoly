@@ -46,7 +46,7 @@ public class Tabuleiro {
             casaInicio.concederBonus(jogador);
         }
 
-        casaDestino.aoParar(jogador);
+        casaDestino.aoParar(jogador, passos);
         return casaDestino;
     }
 
