@@ -87,10 +87,56 @@ public abstract class Propriedade extends Casa {
         }
     }
 
+    public static final double FATOR_LIQUIDACAO = 0.5;
+
     public abstract boolean permiteMelhoria();
 
     public boolean isDisponivelParaCompra() {
         return proprietario == null;
+    }
+
+    public double venderMelhoria() {
+        if (isDisponivelParaCompra()) {
+            throw new IllegalStateException("A propriedade não possui proprietário.");
+        }
+        if (proprietario.estaFalido()) {
+            throw new IllegalStateException("Um jogador falido não pode vender melhorias.");
+        }
+        if (nivelMelhoria <= 0) {
+            throw new IllegalStateException("A propriedade '" + getNome() + "' não possui melhorias para vender.");
+        }
+    
+        double valorRecebido = getValorVendaMelhoria();
+        this.nivelMelhoria--;
+        this.proprietario.creditar(valorRecebido);
+        return valorRecebido;
+    }
+
+    public double venderAoBanco() {
+        if (isDisponivelParaCompra()) {
+            throw new IllegalStateException("A propriedade não possui proprietário.");
+        }
+        if (proprietario.estaFalido()) {
+            throw new IllegalStateException("Um jogador falido não pode vender propriedades ao banco.");
+        }
+        double valorRecebido = getValorLiquidacao();
+        Jogador antigoProprietario = this.proprietario;
+        liberarPropriedade();
+        antigoProprietario.creditar(valorRecebido);
+        return valorRecebido;
+    }
+    
+    public void transferirProprietario(Jogador novoProprietario) {
+        Objects.requireNonNull(novoProprietario, "O novo proprietário não pode ser nulo.");
+        if (novoProprietario.estaFalido()) {
+            throw new IllegalStateException("Não é possível transferir propriedade para um jogador falido.");
+        }
+        this.proprietario = novoProprietario;
+    }
+    
+    public void liberarPropriedade() {
+        this.proprietario = null;
+        this.nivelMelhoria = 0;
     }
 
     public double getValorCompra() {
@@ -115,5 +161,13 @@ public abstract class Propriedade extends Casa {
 
     public CalculoAluguelStrategy getEstrategiaAluguel() {
         return estrategiaAluguel;
+    }
+
+    public double getValorVendaMelhoria() {
+        return custoMelhoria * FATOR_LIQUIDACAO;
+    }
+
+    public double getValorLiquidacao() {
+        return (valorCompra * FATOR_LIQUIDACAO) + (nivelMelhoria * getValorVendaMelhoria());
     }
 }

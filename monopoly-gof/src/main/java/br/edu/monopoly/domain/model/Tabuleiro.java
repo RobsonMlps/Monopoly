@@ -3,7 +3,9 @@ package br.edu.monopoly.domain.model;
 import br.edu.monopoly.domain.board.Casa;
 import br.edu.monopoly.domain.board.CasaInicio;
 import br.edu.monopoly.domain.board.CasaPrisao;
+import br.edu.monopoly.domain.board.Propriedade;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -70,6 +72,17 @@ public class Tabuleiro {
     Casa casaDestino = casas.get(posicaoDestino);
     casaDestino.aoParar(jogador, 0, this);
     return casaDestino;
+    }
+
+    public List<Propriedade> getPropriedadesDoJogador(Jogador jogador) {
+        Objects.requireNonNull(jogador, "O jogador não pode ser nulo.");
+        List<Propriedade> propriedades = new ArrayList<>();
+        for (Casa casa : casas) {
+            if (casa instanceof Propriedade propriedade && jogador.equals(propriedade.getProprietario())) {
+            propriedades.add(propriedade);
+            }
+        }
+        return List.copyOf(propriedades);
     }
 
     public Casa getCasa(int posicao) {
