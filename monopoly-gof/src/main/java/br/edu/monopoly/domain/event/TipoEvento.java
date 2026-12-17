@@ -1,0 +1,17 @@
+package br.edu.monopoly.domain.event;
+
+public enum TipoEvento {
+    INICIO_PARTIDA,
+    MOVIMENTACAO,
+    VOLTA_COMPLETA,
+    COMPRA_PROPRIEDADE,
+    MELHORIA_CONSTRUIDA,
+    PAGAMENTO_ALUGUEL,
+    IMPOSTO_PAGO,
+    CARTA_SORTE_REVES,
+    PRISAO,
+    NEGOCIACAO,
+    LIQUIDACAO_BEM,
+    FALENCIA,
+    FIM_JOGO
+}

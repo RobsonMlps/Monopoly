@@ -10,6 +10,7 @@ import java.util.Objects;
 public class CasaSorteReves extends Casa {
 
     private final BaralhoSorteReves baralho;
+    private CartaCommand ultimaCartaSacada;
 
     public CasaSorteReves(String nome, BaralhoSorteReves baralho) {
         super(nome);
@@ -27,10 +28,15 @@ public class CasaSorteReves extends Casa {
         Objects.requireNonNull(tabuleiro, "O tabuleiro não pode ser nulo.");
 
         CartaCommand carta = baralho.sacar();
+        this.ultimaCartaSacada = carta;
         carta.executar(jogador, tabuleiro);
     }
 
     public BaralhoSorteReves getBaralho() {
         return baralho;
+    }
+
+    public CartaCommand getUltimaCartaSacada() {
+    return ultimaCartaSacada;
     }
 }
